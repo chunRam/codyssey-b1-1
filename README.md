@@ -30,6 +30,7 @@ Ubuntu 서버 운영 환경을 구성하고, Agent App 상태를 자동으로 �
 ├── docs/
 │   ├── 00_요구사항_수행내역서.md
 │   ├── 01_최종_체크리스트.md
+│   ├── 02_질의응답.md
 │   └── checklists/
 │       ├── 02_SSH_보안_설정.md
 │       ├── 03_방화벽_설정.md
@@ -112,6 +113,7 @@ Log written: /var/log/agent-app/monitor.log
 
 - [요구사항 수행 내역서](./docs/00_요구사항_수행내역서.md)
 - [최종 체크리스트](./docs/01_최종_체크리스트.md)
+- [질의응답](./docs/02_질의응답.md)
 - [SSH 보안 설정](./docs/checklists/02_SSH_보안_설정.md)
 - [방화벽 설정](./docs/checklists/03_방화벽_설정.md)
 - [계정/그룹 설정](./docs/checklists/04_계정_그룹_설정.md)
