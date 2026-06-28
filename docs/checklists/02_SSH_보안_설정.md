@@ -8,7 +8,10 @@
 
 ## 2. 수행 명령
 
+아래 명령어를 Ubuntu 터미널에서 그대로 실행할 수 있다.
+
 ```bash
+sudo install -d -m 755 /etc/ssh/sshd_config.d
 sudo tee /etc/ssh/sshd_config.d/99-agent-security.conf > /dev/null <<'EOF'
 Port 20022
 PermitRootLogin no
@@ -16,6 +19,13 @@ EOF
 sudo chmod 644 /etc/ssh/sshd_config.d/99-agent-security.conf
 sudo sshd -t
 sudo service ssh restart
+```
+
+설정 확인 명령:
+
+```bash
+sudo sshd -T | grep -E '^(port|permitrootlogin) '
+ss -tulnp | grep sshd
 ```
 
 ## 3. 검증 결과

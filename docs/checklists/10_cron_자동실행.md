@@ -7,6 +7,18 @@
 
 ## 2. 수행 명령
 
+아래 명령어는 `crontab -e` 편집기를 열지 않고 cron을 등록한다.
+
+```bash
+sudo service cron start
+(
+  sudo crontab -u agent-admin -l 2>/dev/null | grep -v '/home/agent-admin/agent-app/bin/monitor.sh'
+  echo '* * * * * . /etc/profile.d/agent-app.sh; /home/agent-admin/agent-app/bin/monitor.sh >> /var/log/agent-app/monitor_cron.out 2>&1'
+) | sudo crontab -u agent-admin -
+```
+
+최종 등록 내용은 다음과 같다.
+
 ```cron
 * * * * * . /etc/profile.d/agent-app.sh; /home/agent-admin/agent-app/bin/monitor.sh >> /var/log/agent-app/monitor_cron.out 2>&1
 ```
@@ -15,6 +27,11 @@
 
 ```bash
 sudo crontab -u agent-admin -l
+sudo wc -l /var/log/agent-app/monitor.log
+sleep 70
+sudo wc -l /var/log/agent-app/monitor.log
+sudo tail -n 5 /var/log/agent-app/monitor.log
+sudo tail -n 20 /var/log/agent-app/monitor_cron.out
 ```
 
 ## 3. 발생한 오류 및 해결

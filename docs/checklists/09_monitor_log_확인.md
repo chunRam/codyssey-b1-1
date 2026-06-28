@@ -8,7 +8,10 @@
 
 ## 2. 수행 명령
 
+아래 명령어를 Ubuntu 터미널에서 그대로 실행할 수 있다.
+
 ```bash
+sudo -u agent-admin bash -lc 'source /etc/profile.d/agent-app.sh && /home/agent-admin/agent-app/bin/monitor.sh'
 sudo tail -n 5 /var/log/agent-app/monitor.log
 sudo wc -l /var/log/agent-app/monitor.log
 ```

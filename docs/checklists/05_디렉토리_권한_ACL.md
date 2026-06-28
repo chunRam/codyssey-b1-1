@@ -9,6 +9,8 @@
 
 ## 2. 수행 명령
 
+아래 명령어를 Ubuntu 터미널에서 그대로 실행할 수 있다.
+
 ```bash
 sudo mkdir -p /home/agent-admin/agent-app/upload_files
 sudo mkdir -p /home/agent-admin/agent-app/api_keys
@@ -29,6 +31,27 @@ sudo setfacl -m g:agent-core:rwx /home/agent-admin/agent-app/api_keys
 sudo setfacl -d -m g:agent-core:rwx /home/agent-admin/agent-app/api_keys
 sudo setfacl -m g:agent-core:rwx /var/log/agent-app
 sudo setfacl -d -m g:agent-core:rwx /var/log/agent-app
+sudo setfacl -m g:agent-common:--x /home/agent-admin
+```
+
+검증 명령:
+
+```bash
+sudo ls -ld /home/agent-admin
+sudo ls -ld /home/agent-admin/agent-app
+sudo ls -ld /home/agent-admin/agent-app/upload_files
+sudo ls -ld /home/agent-admin/agent-app/api_keys
+sudo ls -ld /var/log/agent-app
+
+sudo getfacl /home/agent-admin
+sudo getfacl /home/agent-admin/agent-app/upload_files
+sudo getfacl /home/agent-admin/agent-app/api_keys
+sudo getfacl /var/log/agent-app
+
+sudo su - agent-dev -c 'test -w /home/agent-admin/agent-app/upload_files && echo "agent-dev upload_files write OK"'
+sudo su - agent-test -c 'test -w /home/agent-admin/agent-app/upload_files && echo "agent-test upload_files write OK"'
+sudo su - agent-dev -c 'test -w /home/agent-admin/agent-app/api_keys && echo "agent-dev api_keys write OK"'
+sudo su - agent-test -c 'test -w /home/agent-admin/agent-app/api_keys || echo "agent-test api_keys access DENIED OK"'
 ```
 
 ## 3. 발생한 오류 및 해결

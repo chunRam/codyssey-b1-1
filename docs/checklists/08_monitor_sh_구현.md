@@ -16,13 +16,23 @@
 
 ## 2. 수행 명령
 
+저장소를 Ubuntu에서 사용할 수 있는 경우, 아래 명령어로 제출본 스크립트를 운영 위치에 배치할 수 있다.
+
 ```bash
 sudo mkdir -p /home/agent-admin/agent-app/bin
 sudo chown agent-dev:agent-core /home/agent-admin/agent-app/bin
 sudo chmod 750 /home/agent-admin/agent-app/bin
+sudo cp scripts/monitor.sh /home/agent-admin/agent-app/bin/monitor.sh
 sudo chown agent-dev:agent-core /home/agent-admin/agent-app/bin/monitor.sh
 sudo chmod 750 /home/agent-admin/agent-app/bin/monitor.sh
 sudo bash -n /home/agent-admin/agent-app/bin/monitor.sh
+```
+
+앱이 실행 중인 상태에서 검증한다.
+
+```bash
+sudo -u agent-admin bash -lc 'source /etc/profile.d/agent-app.sh && /home/agent-admin/agent-app/bin/monitor.sh'
+sudo tail -n 5 /var/log/agent-app/monitor.log
 ```
 
 ## 3. 발생한 오류 및 해결
